@@ -177,31 +177,4 @@ python -m pip install -U yt-dlp gallery-dl
 
 The test suite uses mocked extractor outputs for reproducible core checks; it does **not** assert availability of any live third-party media platform. GitHub Actions runs unit/API tests for Python 3.11–3.13. Changes to live extractors, source-specific behavior, and public security need manual integration checks.
 
-## Publish on GitHub / Publicar no GitHub
 
-1. Create a new **empty** public repository called `OmniFetch` on [github.com/new](https://github.com/new). Do not add a second README or license on GitHub.
-2. In a terminal opened inside the extracted project folder, run:
-
-```bash
-git init
-git add .
-git commit -m "Initial release of OmniFetch"
-git branch -M main
-git remote add origin https://github.com/SEU-USUARIO/OmniFetch.git
-git push -u origin main
-```
-
-3. Replace `SEU-USUARIO` with your GitHub username (or use an SSH remote). If authentication is required, use a supported GitHub authentication flow or Git Credential Manager; do not paste secrets into the repo. Review the GitHub Actions run after the push.
-4. Add screenshots, issues, contributing guidelines, releases and branch protections as the project evolves. Keep `.env` and downloaded media out of version control.
-
-## Contributing
-
-PRs and issues are welcome. Keep changes modular, include tests when feasible, avoid adding credentials/cookies to logs, preserve the PT/EN UI, and disclose security concerns privately to maintainers. Do not submit copyrighted content to the repository.
-
-## License
-
-The application is MIT-licensed. **yt-dlp, gallery-dl, FFmpeg and their dependencies are separate upstream projects** with their own licenses; using or distributing binaries/packages must comply with their respective terms.
-
----
-
-**Resumo em português:** execute `pip install -r requirements.txt` e `uvicorn app.main:app --host 127.0.0.1 --port 8000`, ou use `docker compose up --build -d` após configurar `.env`. Instale FFmpeg. Escolha vídeo/áudio, cole links e baixe os arquivos. Para conteúdo adulto, confirme 18+. Os arquivos do servidor expiram; os arquivos criados pela CLI ficam no seu computador. Nunca publique a instância sem autenticação e isolamento de rede. Respeite direitos autorais e termos de serviço.
