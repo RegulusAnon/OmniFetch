@@ -1,6 +1,6 @@
 # OmniFetch — Universal Media Downloader
 
-**Open-source · Python · FastAPI · yt-dlp + gallery-dl · CLI · Docker · PT/EN**
+**Open-source · Python · FastAPI · yt-dlp + gallery-dl · CLI · Docker ·**
 
 **Powered by Pantheon Team**
 
