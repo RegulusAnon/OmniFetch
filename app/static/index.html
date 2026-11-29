@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>OmniFetch — Universal Media Downloader</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="glow glow-one" aria-hidden="true"></div>
+  <div class="glow glow-two" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="OmniFetch home"><span class="brand-icon">↓</span><span>Omni<span class="brand-light">Fetch</span></span></a>
+      <nav aria-label="Site navigation"><span class="pill green" id="service-state">● Online</span><button type="button" class="lang" id="language-btn">EN</button></nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span class="dot"></span><span data-t="eyebrow">OPEN SOURCE · SEM ANÚNCIOS</span></div>
+        <h1><span data-t="hero1">Seus vídeos.</span><br><span class="gradient-text" data-t="hero2">Sem complicações.</span></h1>
+        <p data-t="description">Cole um link, escolha a qualidade e baixe. Vídeos, áudio e playlists de centenas de plataformas.</p>
+        <div class="platforms" aria-label="Platforms"><span>YouTube</span><span>Instagram</span><span>TikTok</span><span>Twitter / X</span><span>Reddit</span><span>Vimeo</span><span class="more" data-t="more">+ centenas</span></div>
+      </section>
+      <section class="panel" aria-labelledby="panel-title">
+        <div class="section-head"><div><div class="minor" data-t="workspace">ÁREA DE DOWNLOAD</div><h2 id="panel-title" data-t="panel_title">Novo download</h2></div><div class="feature-dot">↘</div></div>
+        <form id="download-form">
+          <label for="urls" data-t="link_label">URL do vídeo, post ou playlist</label>
+          <textarea id="urls" rows="4" required spellcheck="false" data-placeholder="link_placeholder" placeholder="Cole um ou mais links (um por linha)…"></textarea>
+          <div class="hint" data-t="link_hint">Até 10 links por solicitação · Apenas HTTP/HTTPS</div>
+          <div class="form-grid">
+            <div><label for="quality" data-t="quality_label">Qualidade / formato</label><select id="quality">
+              <option value="best" data-t="qbest">Melhor disponível</option><option value="1080">1080p Full HD</option><option value="720">720p HD</option><option value="480">480p</option><option value="mp3">MP3 · Audio</option><option value="m4a">M4A · Audio</option>
+            </select></div>
+            <div class="options-group"><span class="options-title" data-t="options">Opções</span>
+              <label class="check"><input type="checkbox" id="playlist"><span data-t="playlist">Baixar playlist / coleção</span></label>
+              <label class="check"><input type="checkbox" id="subtitles"><span data-t="subtitles">Incluir legendas disponíveis</span></label>
+            </div>
+          </div>
+          <div class="age-panel"><label class="check"><input type="checkbox" id="adult"><span data-t="adult">Confirmo que tenho 18 anos ou mais para acessar conteúdo adulto.</span></label></div>
+          <div id="auth-area" class="auth-area hidden"><label for="access-token" data-t="access_label">Token de acesso</label><input id="access-token" type="password" autocomplete="off" data-placeholder="token_placeholder" placeholder="Token configurado no servidor"></div>
+          <button class="submit" type="submit" id="submit-btn"><span data-t="start">Iniciar download</span><span aria-hidden="true">↗</span></button>
+          <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="recent" aria-labelledby="recent-title"><div class="recent-header"><div><div class="minor" data-t="activity">ATIVIDADE</div><h2 id="recent-title" data-t="recent">Downloads recentes</h2></div><button class="clear-btn" type="button" id="clear-history" data-t="clear">Limpar histórico</button></div><div id="jobs-list" class="jobs-list"></div><p id="empty-jobs" class="empty" data-t="empty">Nenhum download nesta sessão. Comece colando um link acima.</p></section>
+      <section class="features"><div class="feature"><div class="feat-icon">⚡</div><h3 data-t="feature_fast">Download simplificado</h3><p data-t="feature_fast_desc">Extratores atualizáveis do yt-dlp e gallery-dl.</p></div><div class="feature"><div class="feat-icon">◇</div><h3 data-t="feature_private">Arquivos temporários</h3><p data-t="feature_private_desc">Os arquivos expiram automaticamente após o prazo configurado.</p></div><div class="feature"><div class="feat-icon">☰</div><h3 data-t="feature_batch">Múltiplos links</h3><p data-t="feature_batch_desc">Arquivos agrupados em ZIP quando necessário.</p></div></section>
+    </main>
+    <footer><span>© 2026 OmniFetch · MIT License</span><span data-t="footer">Apenas uso pessoal autorizado. Respeite direitos autorais e os termos de cada plataforma. 18+ para conteúdo adulto.</span></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+services:
+  omnifetch:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      APP_ACCESS_TOKEN: "${APP_ACCESS_TOKEN:?Defina APP_ACCESS_TOKEN no arquivo .env}"
+      APP_FILE_TTL: "${APP_FILE_TTL:-1800}"
+      APP_MAX_MB: "${APP_MAX_MB:-2048}"
+      APP_MAX_WORKERS: "${APP_MAX_WORKERS:-2}"
+      APP_MAX_QUEUED: "${APP_MAX_QUEUED:-8}"
+      APP_RATE_PER_HOUR: "${APP_RATE_PER_HOUR:-12}"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    restart: unless-stopped
+    # Sem volumes: os arquivos ficam no armazenamento efêmero do contêiner.
+    # Porta limitada ao loopback; use proxy HTTPS autenticado para acesso externo.
